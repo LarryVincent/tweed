@@ -2,6 +2,8 @@
 
 A Quarto HTML format for long-form analytical reports. It uses an editorial serif, a monospace face for tables, citations and notes in the margin, captions above floats, and an optional full-width cover image. Tweed was built for Laurence Vincent's reports.
 
+For a step-by-step walkthrough, see [Getting started with Tweed](docs/getting-started.md).
+
 ## Start a new report
 
 ```bash
