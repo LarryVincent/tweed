@@ -70,7 +70,7 @@ Each layer builds on the one before it:
 | Panel (set-apart section) | `::: {.tweed-panel}`, with an optional `::: {.tweed-panel-footer}` |
 | Revision note | `::: {.revision}` around a block quote |
 | Indented hypotheses | `::: {.hypotheses}` |
-| Text-heavy table | add class `compact-design-tbl` |
+| Text-heavy table | `tweed_table(df, width = 1, class = "compact-design-tbl")` |
 | List of Figures and Tables | an empty `::: {#list-of-floats}` div |
 | Legal summary box | `::: {.legal-summary}` |
 
