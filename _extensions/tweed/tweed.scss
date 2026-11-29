@@ -238,13 +238,15 @@ table.tinytable tfoot td {
 }
 
 // Text-heavy tables (plans, protocols, definitions). Add the class in the
-// chunk or table call: class = "compact-design-tbl". Fixed layout keeps long
+// table call: tweed_table(df, width = 1, class = "compact-design-tbl"), or
+// wrap the table in a ::: {.compact-design-tbl} div. Fixed layout keeps long
 // text wrapping inside the column instead of stretching the table.
 table.compact-design-tbl th,
 table.compact-design-tbl td {
   line-height: 1.05;
 }
 
+table.compact-design-tbl,
 .compact-design-tbl table {
   width: 100%;
   table-layout: fixed;

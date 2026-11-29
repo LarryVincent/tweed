@@ -2,6 +2,8 @@
 
 A Quarto HTML format for long-form analytical reports. It uses an editorial serif, a monospace face for tables, citations and notes in the margin, captions above floats, and an optional full-width cover image. Tweed was built for Laurence Vincent's reports.
 
+For a step-by-step walkthrough, see [Getting started with Tweed](docs/getting-started.md).
+
 ## Start a new report
 
 ```bash
@@ -70,7 +72,7 @@ Each layer builds on the one before it:
 | Panel (set-apart section) | `::: {.tweed-panel}`, with an optional `::: {.tweed-panel-footer}` |
 | Revision note | `::: {.revision}` around a block quote |
 | Indented hypotheses | `::: {.hypotheses}` |
-| Text-heavy table | add class `compact-design-tbl` |
+| Text-heavy table | `tweed_table(df, width = 1, class = "compact-design-tbl")` |
 | List of Figures and Tables | an empty `::: {#list-of-floats}` div |
 | Legal summary box | `::: {.legal-summary}` |
 

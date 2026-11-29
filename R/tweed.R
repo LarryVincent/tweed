@@ -108,16 +108,22 @@ options(
 #
 #   tweed_table(df, width = 0.8, caption = NULL, notes = "Source: ...")
 #
+# Pass `class` to add CSS classes to the table, e.g. class = "compact-design-tbl"
+# for text-heavy tables (see _extensions/tweed/tweed.scss, section 6).
+#
 # In a Quarto float, put the caption in the chunk (#| tbl-cap) and leave
 # `caption` NULL.
-tweed_table <- function(df, width, caption = NULL, notes = NULL, align = NULL) {
+tweed_table <- function(df, width, caption = NULL, notes = NULL, align = NULL,
+                        class = NULL) {
   n <- nrow(df)
   align <- align %||% stringr::str_c("l", strrep("r", ncol(df) - 1))
+  classes <- paste(c("tinytable tinytable-sm flush-left ms-0 me-auto mb-4", class),
+                   collapse = " ")
 
   df |>
     tt(width = width, caption = caption, notes = notes) |>
     theme_html(
-      class = "tinytable tinytable-sm flush-left ms-0 me-auto mb-4",
+      class = classes,
       j = 1,
       css = "padding-left: 0 !important;"
     ) |>
