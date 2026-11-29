@@ -1,13 +1,13 @@
 # Getting started with Tweed
 
-Tweed is a Quarto HTML format for long-form analytical reports. This guide walks through building one from an empty folder to a rendered page: starting the project, writing the front matter, adding a figure and a table from R, and using the house components. The example uses synthetic survey data, so every chunk runs as written.
+Tweed is a Quarto HTML format for long-form analytical reports. This guide walks through building one from an empty folder to a rendered page, from starting the project to writing the front matter and adding a figure and a table using the house components.
 
 ## Before you start
 
 You need:
 
 - Quarto 1.6 or later.
-- R with ggplot2, tinytable, yaml, here, dplyr, and stringr. The example also uses the tidyverse and scales. hrbrthemes is recommended; without it, plots fall back to `theme_minimal()`.
+- R with ggplot2, tinytable, yaml, here, dplyr, and stringr. The example also uses the tidyverse and scales. hrbrthemes is recommended; without it, plots fall back to `theme_minimal()`. You may also want to check out [madras](https://github.com/LarryVincent/madras), which is the author's custom theme-set for ggplot and tinytable.
 - Aktiv Grotesk installed, if you want the house plot font. It's an Adobe font, so it must be on the machine that renders the report. If it isn't, see [Fonts](#fonts).
 
 Newsreader and IBM Plex Mono, the page's serif and table faces, load from Google Fonts on their own.
@@ -25,7 +25,7 @@ Quarto copies the format and a starter report into the folder. The starter is re
 quarto render product-pulse.qmd
 ```
 
-The output is `index.html`. The starter sets `output-file: index.html`, so the folder can be served as a site without renaming anything.
+The output is `index.html`. The starter sets `output-file: index.html`, so the folder can be served as a site without renaming anything. The author does this so that deploying with Netlify creates a tidy, stand-alone html with minimal backend processing.
 
 The starter doubles as a style guide. Each section shows one component. Keep the sections you need and delete the rest.
 
@@ -43,7 +43,7 @@ The starter doubles as a style guide. Each section shows one component. Keep the
 | `references.bib` | Yes | Citations |
 | `_extensions/tweed/` | No | The format itself. Updated with `quarto update` |
 
-The rule of thumb: anything under `_extensions/` belongs to Tweed and gets overwritten on update. Everything else belongs to the report.
+Anything under `_extensions/` belongs to Tweed and gets overwritten on update. Everything else belongs to the report and you can customize freely.
 
 ## The front matter
 
@@ -68,13 +68,10 @@ format:
 ---
 ```
 
-Three things are worth knowing.
-
-**The subtitle states the finding.** Tweed reports lead with what the reader should take away, not with the topic.
 
 **`theme` replaces the whole list.** The format applies `flatly`, `brand`, and `tweed.scss` on its own. Setting `theme` in front matter replaces that list rather than adding to it, which is why the starter restates all four layers. If you don't need `report.scss`, drop it from the end and keep the other three.
 
-**The cover is optional.** Delete the `include-before-body` entry and the title block moves to the top of the page.
+**The cover image is optional.** Sometimes we use them in client reports and sometimes we don't. If you'd rather not, delete the `include-before-body` entry and the title block moves to the top of the page.
 
 Everything else (table of contents, numbered sections, margin notes and citations, captions above floats, APA style, hidden code) comes from the format. You can override any of it in the front matter, for example `toc-depth: 2` or `number-sections: false`.
 
@@ -94,17 +91,13 @@ Code is hidden by default (`echo: false`), and warnings and messages are suppres
 
 ## Open the report
 
-Put the data-currency line right after the setup chunk, so it sits under the title:
+Sometimes, we use this template to share analyses with clients while the work is ongoing. In those situations, we like to let the client know what and/or when data has changed. We use the data-currency line for this, and usually place it right after the setup chunk, so it sits under the title:
 
 ```markdown
 ::: {.data-current}
 **Data current through** `r fmt_date(as.Date("2026-11-15"))`
 :::
 ```
-
-Hard-code the date your data was pulled. `Sys.Date()` in the starter is a placeholder, and it would change every time you render.
-
-The introduction reads like an essay. Its subsections are unnumbered and kept out of the table of contents:
 
 ```markdown
 ## Introduction
@@ -116,7 +109,7 @@ holding satisfaction back? This report answers it for the current
 customer base.^[Ratings use a five-point scale, where 5 is "very satisfied."]
 ```
 
-The footnote appears in the margin beside the paragraph, not at the bottom of the page. Citations such as `[@tufte2001]` do the same.
+footnotes appear in the margin beside the paragraph, not at the bottom of the page. Citations such as `[@tufte2001]` do the same.
 
 ## Simulate some data
 
@@ -139,11 +132,10 @@ survey <- expand_grid(id = 1:400, feature = features) |>
   select(-mu)
 ```
 
-In real work this is where a tartan import and codebook would go.
 
 ## Add a figure
 
-Figures are captioned floats. The label starts with `fig-`, and the caption carries the explanation, so the chart itself needs no subtitle.
+Figures borrow from Quarto's built-in functionality and appear as captioned floats. The label starts with `fig-`, and the caption carries the explanation, so the chart itself needs no subtitle.
 
 ````markdown
 ```{r fig-top2}
@@ -323,8 +315,6 @@ Other variables include `$tweed-journal-bg`, `$tweed-journal-accent`, and `$twee
 ```
 
 **Cover image.** Replace `images/cover.jpg`, and update the `aria-label` in `cover-hero.html` to describe the new image.
-
-If you find yourself making the same change in every report, it belongs in the house theme, not in `report.scss`.
 
 ## Add Tweed to an existing project
 
