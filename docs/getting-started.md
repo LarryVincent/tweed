@@ -7,7 +7,7 @@ Tweed is a Quarto HTML format for long-form analytical reports. This guide walks
 You need:
 
 - Quarto 1.6 or later.
-- R with ggplot2, tinytable, yaml, here, dplyr, and stringr. The example also uses the tidyverse and scales. hrbrthemes is recommended; without it, plots fall back to `theme_minimal()`. You may also want to check out [madras](https://github.com/LarryVincent/madras), which is the author's custom theme-set for ggplot and tinytable.
+- R with ggplot2, tinytable, yaml, here, dplyr, and stringr. The example also uses the tidyverse and scales. hrbrthemes is recommended; without it, plots fall back to `theme_minimal()`. You may also want to check out [maison](https://github.com/LarryVincent/maison), which is the author's custom theme-set for ggplot and tinytable.
 - Aktiv Grotesk installed, if you want the house plot font. It's an Adobe font, so it must be on the machine that renders the report. If it isn't, see [Fonts](#fonts).
 
 Newsreader and IBM Plex Mono, the page's serif and table faces, load from Google Fonts on their own.
@@ -360,4 +360,4 @@ The name isn't in `_brand.yml`. The available names are `ink`, `blue-dark`, `blu
 
 ## What's next
 
-`R/tweed.R` is temporary. It will become a thin wrapper over madras, so plot and table styling can be installed once and updated everywhere instead of being copied into each report. The front matter, components, and `_brand.yml` workflow in this guide stay the same.
+`R/tweed.R` is temporary. It will become a thin wrapper over maison, so plot and table styling can be installed once and updated everywhere instead of being copied into each report. The front matter, components, and `_brand.yml` workflow in this guide stay the same.
