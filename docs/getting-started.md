@@ -364,4 +364,4 @@ The name isn't in `_brand.yml`. The available names are `ink`, `blue-dark`, `blu
 
 ## Acknowledgments
 
-Tweed draws on Edward Tufte's ethos: a classic serif, notes and references in the margin, and restrained headings. It is not a port of the tufte package or of Tufte CSS. Tables follow their own typography, and charts follow maison's rules rather than Tufte's.
+Tweed owes a debt to two sources. One is McSweeney's and its monolithic use of Garamond; the heading hierarchy has notes of it. The other is Edward Tufte's tightly designed approach to reporting on information, set in Bembo on a grid that cleverly relies on the right margin; Tweed's grid nods to it. The template defaults to Newsreader, a typeface designed for Google by Production Type. Imitation is a form of flattery.
