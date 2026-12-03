@@ -361,3 +361,7 @@ The name isn't in `_brand.yml`. The available names are `ink`, `blue-dark`, `blu
 ## What's next
 
 `R/tweed.R` is temporary. It will become a thin wrapper over maison, so plot and table styling can be installed once and updated everywhere instead of being copied into each report. The front matter, components, and `_brand.yml` workflow in this guide stay the same.
+
+## Acknowledgments
+
+Tweed draws on Edward Tufte's ethos: a classic serif, notes and references in the margin, and restrained headings. It is not a port of the tufte package or of Tufte CSS. Tables follow their own typography, and charts follow maison's rules rather than Tufte's.

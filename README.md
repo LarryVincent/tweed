@@ -86,6 +86,10 @@ Each layer builds on the one before it:
 
 `R/tweed.R` will eventually become a small R package, so the plot and table specifications can be installed once and updated everywhere.
 
+## Acknowledgments
+
+Tweed draws on Edward Tufte's ethos: a classic serif, notes and references in the margin, and restrained headings. It is not a port of the tufte package or of Tufte CSS. Tables follow their own typography, and charts follow maison's rules rather than Tufte's.
+
 ## License
 
 MIT © Laurence Vincent. See [LICENSE](LICENSE).
