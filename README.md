@@ -85,3 +85,7 @@ Each layer builds on the one before it:
 ## Roadmap
 
 `R/tweed.R` will eventually become a small R package, so the plot and table specifications can be installed once and updated everywhere.
+
+## License
+
+MIT © Laurence Vincent. See [LICENSE](LICENSE).
