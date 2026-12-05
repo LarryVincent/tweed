@@ -361,3 +361,7 @@ The name isn't in `_brand.yml`. The available names are `ink`, `blue-dark`, `blu
 ## What's next
 
 `R/tweed.R` is temporary. It will become a thin wrapper over maison, so plot and table styling can be installed once and updated everywhere instead of being copied into each report. The front matter, components, and `_brand.yml` workflow in this guide stay the same.
+
+## Acknowledgments
+
+I have long been a fan of Garamond and the classic roman serifs. Designers in the studios used to joke, "Larry's using the writer's font again." They're not wrong. For many years, one of my touchstones was McSweeney's and its monolithic use of Garamond. So it should be no surprise that I was also drawn to Edward Tufte's tightly designed approach to reporting information: his strict use of Bembo, and a grid that cleverly relies on the right margin. Tweed owes a debt to both. Its grid nods to Tufte, and its heading hierarchy has notes of McSweeney's. The template defaults to Newsreader, a beautiful typeface designed for Google by Production Type. Imitation, after all, is a form of flattery.
