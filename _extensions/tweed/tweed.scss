@@ -9,7 +9,8 @@
        theme: [flatly, brand, tweed.scss]
 
      1. flatly           Bootswatch base theme (Bootstrap 5).
-     2. brand            Colors and fonts from _brand.yml next to the report.
+     2. brand            Colors and fonts from _brand.yml (the house file in
+                         this extension, or the report's own).
                          This creates $brand-* variables ($brand-ink,
                          $brand-pink, ...) and sets $primary, $link-color, etc.
      3. tweed.scss    This file: house typography, captions, tables, and
@@ -285,8 +286,8 @@ table.compact-design-tbl,
 // -----------------------------------------------------------------------------
 // 8. Cover image (hero)
 // -----------------------------------------------------------------------------
-// A full-width image above the title, injected by the cover-hero.html partial
-// (include-before-body). The image itself is set in that partial:
+// A full-width image above the title. cover-footer.lua adds it when the front
+// matter sets cover-image and cover-alt:
 //
 //   <div class="report-hero" style="background-image: url('images/cover.jpg');">
 //
@@ -499,7 +500,8 @@ mjx-container[display="true"] {
 // -----------------------------------------------------------------------------
 // 12. Footer
 // -----------------------------------------------------------------------------
-// Styles the <footer class="tweed-footer"> injected by footer.html.
+// Styles the <footer class="tweed-footer"> injected by cover-footer.lua from the
+// `footer` front matter.
 
 .tweed-footer {
   margin: 3rem 0 1rem;

@@ -3,9 +3,13 @@
 # -----------------------------------------------------------------------------
 # Source this file in a report's setup chunk:
 #
-#   source(here::here("R/tweed.R"))
+#   source(here::here("_extensions/tweed/tweed.R"))
 #
-# It reads _brand.yml so plots and tables use the same palette as the page.
+# It ships with the extension, so `quarto add` installs it and
+# `quarto update extension` keeps it current.
+#
+# It reads the palette so plots and tables match the page: the report's own
+# _brand.yml if there is one, otherwise the house _brand.yml in the extension.
 # Running it also sets the default ggplot theme and tinytable options.
 #
 # Requires: ggplot2, tinytable, yaml, here, stringr, dplyr
@@ -23,9 +27,19 @@ if (!exists("%||%", baseenv())) `%||%` <- function(x, y) if (is.null(x)) y else 
 # Colors
 # -----------------------------------------------------------------------------
 # One source of truth: the palette in _brand.yml. Add or change a color there,
-# and the page (SCSS) and the plots (R) both pick it up.
+# and the page (SCSS) and the plots (R) both pick it up. A _brand.yml at the
+# project root (set as `brand: _brand.yml` in front matter) wins over the house
+# file in the extension.
 
-tweed_brand <- yaml::read_yaml(here::here("_brand.yml"))
+tweed_brand_path <- c(
+  here::here("_brand.yml"),
+  here::here("_extensions", "tweed", "_brand.yml")
+)
+tweed_brand_path <- tweed_brand_path[file.exists(tweed_brand_path)][1]
+if (is.na(tweed_brand_path)) {
+  stop("Tweed: no _brand.yml found. Run `quarto add LarryVincent/tweed` in the project root.", call. = FALSE)
+}
+tweed_brand <- yaml::read_yaml(tweed_brand_path)
 
 tweed_palette <- unlist(tweed_brand$color$palette, use.names = TRUE)
 

@@ -13,12 +13,12 @@ format:
     output-file: index.html
     include-in-header:
       - text: '<meta name="robots" content="noindex, noai, noimageai">'
-    # Cover image above the title. Delete this entry for no cover.
-    include-before-body:
-      - cover-hero.html
-    # Added after the house partials (caption labels, list of floats).
-    include-after-body:
-      - footer.html
+# Cover image above the title. Delete both lines for no cover.
+cover-image: images/cover.jpg
+cover-alt: "Describe the cover image here"
+# Footer line (markdown). Delete it for no footer. The links jump to sections
+# in this report; update them if you rename or remove those sections.
+footer: "© 2026 Laurence Vincent. All rights reserved. | [Terms of Use](#terms-of-use) | [AI Use](#ai-use-disclosure)"
 ---
 
 ```{r setup}
@@ -26,7 +26,7 @@ library(tidyverse)
 library(here)
 library(scales)
 
-source(here("R/tweed.R"))
+source(here("_extensions/tweed/tweed.R"))
 ```
 
 <!--
