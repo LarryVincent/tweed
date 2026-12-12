@@ -6,7 +6,7 @@ Tweed is a Quarto HTML format for long-form analytical reports. This guide walks
 
 You need:
 
-- Quarto 1.6 or later.
+- Quarto 1.8 or later.
 - R with ggplot2, tinytable, yaml, here, dplyr, and stringr. The example also uses the tidyverse and scales. hrbrthemes is recommended; without it, plots fall back to `theme_minimal()`. You may also want to check out [maison](https://github.com/LarryVincent/maison), which is the author's custom theme-set for ggplot and tinytable.
 - Aktiv Grotesk installed, if you want the house plot font. It's an Adobe font, so it must be on the machine that renders the report. If it isn't, see [Fonts](#fonts).
 
@@ -34,14 +34,10 @@ The starter doubles as a style guide. Each section shows one component. Keep the
 | File | Edit it? | What it's for |
 |---|---|---|
 | `product-pulse.qmd` | Yes | The report |
-| `_brand.yml` | Per project | Palette and fonts, read by both the page and the R plots |
-| `R/tweed.R` | Rarely | Plot theme, table function, and formatting helpers |
 | `report.scss` | Yes | Styles for this report only |
-| `cover-hero.html` | Yes | Cover image and its alt text |
-| `footer.html` | Yes | Copyright line and links |
 | `images/cover.jpg` | Replace it | Placeholder cover |
 | `references.bib` | Yes | Citations |
-| `_extensions/tweed/` | No | The format itself. Updated with `quarto update` |
+| `_extensions/tweed/` | No | The format itself, including the house palette and fonts (`_brand.yml`) and the R helpers (`tweed.R`). Updated with `quarto update` |
 
 Anything under `_extensions/` belongs to Tweed and gets overwritten on update. Everything else belongs to the report and you can customize freely.
 
@@ -61,17 +57,18 @@ format:
     output-file: index.html
     include-in-header:
       - text: '<meta name="robots" content="noindex, noai, noimageai">'
-    include-before-body:
-      - cover-hero.html
-    include-after-body:
-      - footer.html
+cover-image: images/cover.jpg
+cover-alt: "Describe the cover image here"
+footer: "© 2026 Laurence Vincent. All rights reserved. | [Terms of Use](#terms-of-use) | [AI Use](#ai-use-disclosure)"
 ---
 ```
 
 
 **`theme` replaces the whole list.** The format applies `flatly`, `brand`, and `tweed.scss` on its own. Setting `theme` in front matter replaces that list rather than adding to it, which is why the starter restates all four layers. If you don't need `report.scss`, drop it from the end and keep the other three.
 
-**The cover image is optional.** Sometimes we use them in client reports and sometimes we don't. If you'd rather not, delete the `include-before-body` entry and the title block moves to the top of the page.
+**The cover image is optional.** Sometimes we use them in client reports and sometimes we don't. If you'd rather not, delete `cover-image` and `cover-alt` and the title block moves to the top of the page. `cover-alt` describes the image for screen readers; Tweed stops with an error if `cover-image` is set without it.
+
+**The footer is optional.** `footer` takes one line of markdown. Delete it for no footer.
 
 Everything else (table of contents, numbered sections, margin notes and citations, captions above floats, APA style, hidden code) comes from the format. You can override any of it in the front matter, for example `toc-depth: 2` or `number-sections: false`.
 
@@ -82,10 +79,10 @@ library(tidyverse)
 library(here)
 library(scales)
 
-source(here("R/tweed.R"))
+source(here("_extensions/tweed/tweed.R"))
 ```
 
-Sourcing `R/tweed.R` does three things. It reads `_brand.yml` so R knows the palette, it sets `theme_tweed()` as the default ggplot theme, and it sets tinytable options so tables sit flush left. After this chunk, `brand_color()`, `theme_tweed()`, `tweed_table()`, `apa_p()`, and `fmt_date()` are available.
+Sourcing `tweed.R` does three things. It reads `_brand.yml` so R knows the palette (the report's own if there is one, otherwise the house file in the extension), it sets `theme_tweed()` as the default ggplot theme, and it sets tinytable options so tables sit flush left. After this chunk, `brand_color()`, `theme_tweed()`, `tweed_table()`, `apa_p()`, and `fmt_date()` are available.
 
 Code is hidden by default (`echo: false`), and warnings and messages are suppressed.
 
@@ -291,11 +288,11 @@ The starter ends with four sections. Keep them in this order:
 3. **Terms of Use**.
 4. **AI Use Disclosure**.
 
-The links in `footer.html` point to `#terms-of-use` and `#ai-use-disclosure`. If you rename or remove those sections, update the footer to match.
+The links in the `footer` front matter point to `#terms-of-use` and `#ai-use-disclosure`. If you rename or remove those sections, update the footer to match.
 
 ## Customize one report
 
-**Colors and fonts.** Edit `_brand.yml`. The page (through Quarto's `brand` layer) and the plots (through `brand_color()`) both read it, so one change reaches both.
+**Colors and fonts.** The house palette and fonts live in `_extensions/tweed/_brand.yml`. To change them for one report, copy that file to the project root, edit it, and add `brand: _brand.yml` to the front matter. The page (through Quarto's `brand` layer) and the plots (through `brand_color()`) both read the copy, so one change reaches both.
 
 **House variables.** `report.scss` loads after the house theme, so its `scss:defaults` section can override Tweed's variables for this report only:
 
@@ -314,7 +311,7 @@ Other variables include `$tweed-journal-bg`, `$tweed-journal-accent`, and `$twee
 #tbl-tier thead th { line-height: 1.1; }
 ```
 
-**Cover image.** Replace `images/cover.jpg`, and update the `aria-label` in `cover-hero.html` to describe the new image.
+**Cover image.** Replace `images/cover.jpg`, and update `cover-alt` to describe the new image.
 
 ## Add Tweed to an existing project
 
@@ -322,7 +319,7 @@ Other variables include `$tweed-journal-bg`, `$tweed-journal-accent`, and `$twee
 quarto add LarryVincent/tweed
 ```
 
-This installs only the format, in `_extensions/tweed/`. Set `format: tweed-html` in the front matter. For the palette, fonts, and R helpers, also copy `_brand.yml` and `R/tweed.R` from the repo into the project.
+This installs everything the format needs in `_extensions/tweed/`, including the palette, fonts, and R helpers. Set `format: tweed-html` in the front matter and render. Add `cover-image`, `cover-alt`, and `footer` to the front matter if you want them, and `source(here("_extensions/tweed/tweed.R"))` to the setup chunk for the R helpers.
 
 ## Update
 
@@ -330,13 +327,13 @@ This installs only the format, in `_extensions/tweed/`. Set `format: tweed-html`
 quarto update extension LarryVincent/tweed
 ```
 
-This replaces `_extensions/tweed/` and leaves your own files alone. `_brand.yml` and `R/tweed.R` are not updated, because they live outside the extension. Compare them against the repo by hand when you update.
+This replaces `_extensions/tweed/`, including the house palette and the R helpers, and leaves your own files alone. A `_brand.yml` you copied to the project root is yours, so it isn't updated.
 
 ## Troubleshooting
 
 ### Fonts
 
-If Aktiv Grotesk isn't installed, plots fall back to a default font, with warnings. To use the system sans instead, add this after `source(here("R/tweed.R"))`:
+If Aktiv Grotesk isn't installed, plots fall back to a default font, with warnings. To use the system sans instead, add this after `source(here("_extensions/tweed/tweed.R"))`:
 
 ```r
 theme_set(theme_tweed(base_family = "sans"))
@@ -360,4 +357,4 @@ The name isn't in `_brand.yml`. The available names are `ink`, `blue-dark`, `blu
 
 ## What's next
 
-`R/tweed.R` is temporary. It will become a thin wrapper over maison, so plot and table styling can be installed once and updated everywhere instead of being copied into each report. The front matter, components, and `_brand.yml` workflow in this guide stay the same.
+`tweed.R` is temporary. It will become a thin wrapper over maison, so plot and table styling can be installed once and updated everywhere instead of being copied into each report. The front matter, components, and `_brand.yml` workflow in this guide stay the same.
