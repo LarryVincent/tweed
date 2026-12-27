@@ -155,7 +155,7 @@ survey |>
     fontface = "bold", size = 3, color = "white"
   ) +
   scale_fill_manual(
-    values = c(`TRUE` = brand_color("pink"), `FALSE` = brand_color("gray")),
+    values = c(`TRUE` = brand_color("red"), `FALSE` = brand_color("gray")),
     guide = "none"
   ) +
   scale_x_continuous(
@@ -168,7 +168,7 @@ survey |>
 
 The house conventions show up here:
 
-- **One highlight color.** The feature the text is about gets `brand_color("pink")`. Everything else is gray.
+- **One highlight color.** The feature the text is about gets `brand_color("red")`. Everything else is gray.
 - **Colors by name.** `brand_color()` reads from `_brand.yml` and stops on a name it doesn't know, so a typo fails loudly instead of drawing black.
 - **Annotations in bold capitals.**
 - **No pie charts.**
@@ -264,7 +264,7 @@ Status: three of eight weekly check-ins complete.
 :::
 ```
 
-**Revision note.** A pink-ruled band that flags changed text:
+**Revision note.** A red-ruled band that flags changed text:
 
 ```markdown
 ::: {.revision}
@@ -356,7 +356,7 @@ It needs a `tbl-` label and a caption. Unlabelled tables aren't floats.
 
 ### `brand_color()` stops with "Unknown brand color"
 
-The name isn't in `_brand.yml`. The available names are `ink`, `blue-dark`, `blue`, `blue-light`, `pink`, `burgundy`, `orange`, `red-orange`, `green`, `gray`, `rule`, `soft-gray`, and `white`.
+The name isn't in `_brand.yml`. The available names are `ink`, `note`, `gray`, `rule`, `panel`, `red`, `red-dark`, `honey`, `petrol`, `petrol-dark`, `petrol-mid`, `petrol-light`, `teal`, `teal-dark`, `charcoal`, `indigo`, `copper`, and `white`. Reports made before the house palette used other names, such as `pink` and `blue-dark`; keep that report's own `_brand.yml`, or change `pink` to `red` and `blue-dark` to `petrol`.
 
 ## What's next
 

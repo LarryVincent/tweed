@@ -1,28 +1,36 @@
+# Colors are the Conclusive house palette.
+# Red is the highlight: links and the one thing a chart is about.
+# Petrol leads everything else in a chart; grays are warm.
 color:
   palette:
-    ink: "#111111"
-    blue-dark: "#023EA8"
-    blue: "#0096C7"
-    blue-light: "#90E0EF"
-    pink: "#F62477"
-    burgundy: "#95172C"
-    orange: "#EE9B00"
-    red-orange: "#CC3300"
-    green: "#339966"
-    gray: "#6C757D"
-    rule: "#DEDEDE"
-    soft-gray: "#F3F3F3"
+    ink: "#2A2725"           # text and titles
+    note: "#6F6D69"          # notes on white; the lightest gray for text
+    gray: "#B8B6B7"          # chart context, everything not highlighted
+    rule: "#DDD9D5"          # hairlines
+    panel: "#F2EFEA"         # set-apart panels
+    red: "#C0292D"           # the highlight
+    red-dark: "#A42727"
+    honey: "#DBA940"         # second chart color
+    petrol: "#025F78"        # first chart color
+    petrol-dark: "#052C38"   # dark grounds
+    petrol-mid: "#1194B9"
+    petrol-light: "#C4DEEB"
+    teal: "#259986"          # third chart color
+    teal-dark: "#067B6A"
+    charcoal: "#423F3C"      # fourth chart color
+    indigo: "#AFBCF1"        # fifth chart color
+    copper: "#AD540B"        # sixth chart color
     white: "#FFFFFF"
   foreground: ink
-  background: "#FFFFFF"
-  primary: blue-dark
-  secondary: "#6C757D"
-  tertiary: blue-light
-  success: "#339966"
-  info: "#0096C7"
-  warning: "#EE9B00"
-  danger: burgundy
-  link: "#F62477"
+  background: white
+  primary: petrol
+  secondary: note
+  tertiary: petrol-light
+  success: teal-dark
+  info: petrol-mid
+  warning: honey
+  danger: red-dark
+  link: red
 typography:
   fonts:
     - family: Newsreader

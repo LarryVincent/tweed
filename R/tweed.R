@@ -29,7 +29,7 @@ tweed_brand <- yaml::read_yaml(here::here("_brand.yml"))
 
 tweed_palette <- unlist(tweed_brand$color$palette, use.names = TRUE)
 
-# brand_color("pink") returns "#F62477". Accepts a vector of names and stops
+# brand_color("red") returns "#C0292D". Accepts a vector of names and stops
 # on a name that isn't in the palette, so a typo can't silently draw black.
 brand_color <- function(name) {
   unknown <- setdiff(name, names(tweed_palette))
@@ -127,9 +127,9 @@ tweed_table <- function(df, width, caption = NULL, notes = NULL, align = NULL,
       j = 1,
       css = "padding-left: 0 !important;"
     ) |>
-    style_tt(i = 1:n, line = "b", line_width = 0.05, line_color = "#D9D9D9") |>
-    style_tt(i = n, line = "b", line_width = 0.15, line_color = "#111111") |>
-    style_tt(i = "colnames", line = "b", line_width = 0.05, line_color = "#111111") |>
+    style_tt(i = 1:n, line = "b", line_width = 0.05, line_color = brand_color("rule")) |>
+    style_tt(i = n, line = "b", line_width = 0.15, line_color = brand_color("ink")) |>
+    style_tt(i = "colnames", line = "b", line_width = 0.05, line_color = brand_color("ink")) |>
     style_tt(i = "colnames", bold = TRUE) |>
     style_tt(i = 0:n, align = align) |>
     style_tt(i = "notes", align = "l")

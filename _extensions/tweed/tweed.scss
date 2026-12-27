@@ -11,7 +11,7 @@
      1. flatly           Bootswatch base theme (Bootstrap 5).
      2. brand            Colors and fonts from _brand.yml next to the report.
                          This creates $brand-* variables ($brand-ink,
-                         $brand-pink, ...) and sets $primary, $link-color, etc.
+                         $brand-red, ...) and sets $primary, $link-color, etc.
      3. tweed.scss    This file: house typography, captions, tables, and
                          reusable components.
 
@@ -55,9 +55,11 @@
 
 // Fallback brand colors. _brand.yml normally defines these; the fallbacks keep
 // the theme compiling if a project's palette leaves one out.
-$brand-ink: #111111 !default;
-$brand-gray: #6C757D !default;
-$brand-pink: #F62477 !default;
+$brand-ink: #2A2725 !default;
+$brand-note: #6F6D69 !default;
+$brand-rule: #DDD9D5 !default;
+$brand-panel: #F2EFEA !default;
+$brand-red: #C0292D !default;
 $brand-white: #FFFFFF !default;
 
 // Bootstrap heading sizes. h1 and h2 keep Bootstrap's defaults; h3 and h4 are
@@ -74,9 +76,9 @@ $tweed-mono: "IBM Plex Mono", monospace !default;
 // system sans-serif.
 $tweed-sans: "Aktiv Grotesk", system-ui, sans-serif !default;
 
-// Journal callout palette: a pale blue-gray field with a near-black rule.
-$tweed-journal-bg: #e4edf2 !default;
-$tweed-journal-accent: #05081c !default;
+// Journal callout palette: a warm gray panel with an ink rule.
+$tweed-journal-bg: $brand-panel !default;
+$tweed-journal-accent: $brand-ink !default;
 
 // Cover image heights at desktop and phone widths.
 $tweed-hero-height: 520px !default;
@@ -373,7 +375,8 @@ table.compact-design-tbl,
 //   Journal text...
 //   :::
 //   :::
-.journal-callout.callout {
+// `div` and `.callout-note` outrank Quarto's own color for the left rule.
+div.journal-callout.callout-note.callout {
   border-left: 4px solid $tweed-journal-accent;
   border-radius: 0;
   background-color: $tweed-journal-bg;
@@ -412,7 +415,7 @@ table.compact-design-tbl,
   max-width: 100%;               // stay inside the content column
   margin: 2.25rem 0;
   padding: 1.5rem 1.75rem 1.6rem;
-  border: 1px solid $brand-gray;
+  border: 1px solid $brand-note;
   border-left: 0.35rem solid $brand-ink;
   border-radius: 0.2rem;
   color: inherit;
@@ -441,14 +444,14 @@ table.compact-design-tbl,
   .tweed-panel-footer {
     margin-top: 1.25rem;
     padding-top: 1rem;
-    border-top: 1px solid $brand-gray;
+    border-top: 1px solid $brand-note;
     font-family: $tweed-sans;
     font-size: 0.9em;
     line-height: 1.4;
   }
 }
 
-// Revision note: a pink-ruled band marking text that changed since an earlier
+// Revision note: a red-ruled band marking text that changed since an earlier
 // version. Block quotes inside it are set as monospace notes. Usage:
 //   ::: {.revision}
 //   > Revised November 14: ...
@@ -456,13 +459,14 @@ table.compact-design-tbl,
 .revision {
   margin-bottom: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid $brand-pink;
-  border-bottom: 1px solid $brand-pink;
-  background-color: rgba($brand-pink, 0.067);
+  border-top: 1px solid $brand-red;
+  border-bottom: 1px solid $brand-red;
+  background-color: $brand-panel;
 
   blockquote,
   blockquote.blockquote {
-    border-color: $brand-pink;
+    border-color: $brand-red;
+    color: $brand-ink;
     font-family: $tweed-mono;
     font-size: 0.85rem;
     font-style: normal;
@@ -505,8 +509,8 @@ mjx-container[display="true"] {
   margin: 3rem 0 1rem;
   padding-top: 1rem;
   padding-bottom: 2rem;
-  border-top: 1px solid #ddd;
-  color: #666;
+  border-top: 1px solid $brand-rule;
+  color: $brand-note;
   font-size: 0.85rem;
   text-align: center;
 }
